@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10121b" />
+    <meta name="description" content="Mobilný zvonček: vyberte si tón a zatraste telefónom." />
+    <title>Zvonček — tón vo vrecku</title>
+    <link rel="icon" href="bell.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">♪</div>
+        <div><p class="eyebrow">HUDBA DO VRECKA</p><h1>Zvonček</h1></div>
+        <button id="soundToggle" class="sound-toggle" type="button" aria-label="Увімкнути звук" title="Звук">🔊</button>
+      </header>
+
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="halo halo-one"></div><div class="halo halo-two"></div>
+        <div class="bell-wrap"><div class="bell-glow"></div><svg class="bell" viewBox="0 0 180 190" role="img" aria-label="Zlatý zvonček"><path d="M90 20c-10 0-17 8-17 18v5C48 50 34 71 34 99v37l-13 18v8h138v-8l-13-18V99c0-28-14-49-39-56v-5c0-10-7-18-17-18Z"/><path d="M68 174c2 13 10 20 22 20s20-7 22-20"/></svg></div>
+        <p id="status" class="status-pill"><span class="status-dot"></span><span id="statusText">Pripravený zazvoniť</span></p>
+        <h2 id="heroTitle">Vyber si svoj tón</h2>
+        <p class="hero-copy">Zatrias telefónom a zvonček zazvoní</p>
+      </section>
+
+      <section class="note-card" aria-labelledby="noteTitle">
+        <div class="section-heading"><div><p class="eyebrow">TVOJ ZVUK</p><h2 id="noteTitle">Hudobný tón</h2></div><span class="note-display" id="noteDisplay">La₄</span></div>
+        <label class="select-label" for="noteSelect">Vyber tón</label>
+        <div class="select-wrap"><select id="noteSelect" aria-label="Vyberte hudobný tón"></select><span aria-hidden="true">⌄</span></div>
+        <div class="octave-row"><span>Nižšie</span><input id="octaveRange" type="range" min="3" max="5" value="4" aria-label="Oktáva tónu"/><span>Vyššie</span></div>
+      </section>
+
+      <button id="shakeButton" class="shake-button" type="button"><span class="button-icon" aria-hidden="true">✦</span><span><strong>Zapnúť zvonenie zatrasením</strong><small>Vyžaduje povolenie na pohyb telefónu</small></span><span class="button-arrow" aria-hidden="true">→</span></button>
+      <button id="testButton" class="test-button" type="button"><span aria-hidden="true">▶</span> Vypočuť tón</button>
+
+      <footer><span class="motion-icon" aria-hidden="true">↕</span><p>Funguje v telefóne. Ak snímač pohybu nie je dostupný, stlač tlačidlo zvončeka.</p></footer>
+      <button id="bellButton" class="bell-fab" type="button" aria-label="Zazvoniť teraz" title="Zazvoniť teraz">♬</button>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>
